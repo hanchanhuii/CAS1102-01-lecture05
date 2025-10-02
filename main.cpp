@@ -31,7 +31,7 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
     int value = 1;
     int i = 0;
     int j = 0;
-    char result = '';
+    std::string result = "";
     while(true)
     {
 	    jump_d = (int)key[j];
@@ -39,14 +39,13 @@ void decode_steganography(int image_data[], int data_size, std::string key) {
 	    value = image_data[currentIndex];
 	    if (value == 0)
 	    {
-		    break
+		    break;
 	    }
 	    result = result + (char)value;
 	    i++;
-	    j = i%strlen(key);
+	    j = i%key.length();
     }
-    print(result);
-
+    std::cout << result;
 }
 
 
